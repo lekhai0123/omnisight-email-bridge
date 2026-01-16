@@ -1,51 +1,230 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Open OmniSight</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redirecting to OmniSight...</title>
   <style>
-    body { font-family: Arial, sans-serif; padding: 24px; line-height: 1.6; background:#f6f7fb; }
-    .card { max-width: 720px; margin: 0 auto; background:#fff; border-radius: 14px; padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
-    .btn { display:inline-block; padding:12px 16px; border-radius:10px; text-decoration:none; background:#2563eb; color:#fff; font-weight:700; }
-    code { background:#f3f4f6; padding:2px 6px; border-radius:6px; word-break:break-all; }
-    .muted{ color:#6b7280; font-size:12px; }
+    :root {
+      --primary-color: #0078D4; /* Màu xanh chuẩn WinUI */
+      --primary-hover: #006cc1;
+      --bg-color: #f3f4f6;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #e5e7eb;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-color: #111827;
+        --card-bg: #1f2937;
+        --text-main: #f9fafb;
+        --text-muted: #9ca3af;
+        --border-color: #374151;
+        --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      transition: background-color 0.3s;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Logo / Icon Area */
+    .icon-wrapper {
+      width: 64px;
+      height: 64px;
+      background: rgba(0, 120, 212, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
+    .icon-wrapper svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--primary-color);
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    /* Spinner Animation */
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(0, 120, 212, 0.3);
+      border-radius: 50%;
+      border-top-color: var(--primary-color);
+      animation: spin 1s ease-in-out infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 12px 20px;
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.2s;
+      font-size: 15px;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* Deep Link Box */
+    .debug-box {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+      text-align: left;
+    }
+
+    .debug-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .code-block {
+      background: var(--bg-color);
+      padding: 10px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      word-break: break-all;
+      border: 1px solid var(--border-color);
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 12px;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h2>Đang mở OmniSight…</h2>
-    <p>Nếu không tự mở, hãy bấm nút bên dưới.</p>
 
-    <p><a id="openBtn" class="btn" href="#">Mở OmniSight</a></p>
+  <div class="container">
+    <div class="card">
+      <!-- Icon -->
+      <div class="icon-wrapper">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+      </div>
 
-    <p class="muted">
-      Nếu vẫn không được, hãy copy deep link này và dán vào trình duyệt:
-      <br/><code id="dl"></code>
-    </p>
+      <div id="loadingState">
+        <div class="spinner"></div>
+        <h1>Opening OmniSight...</h1>
+        <p>Please wait while we redirect you to the application to verify your account.</p>
+      </div>
 
-    <hr style="border:none;border-top:1px solid #eef2f7;margin:16px 0;" />
+      <div id="manualState" style="display:none;">
+        <h1>Did it open?</h1>
+        <p>If the app didn't open automatically, please click the button below.</p>
+        <a id="openBtn" class="btn" href="#">Open OmniSight App</a>
+      </div>
 
-    <p class="muted">
-      © 2026 OmniSight. All rights reserved.
-    </p>
+      <!-- Debug / Fallback Area -->
+      <div class="debug-box">
+        <span class="debug-label">Manual Link (Copy & Paste if needed)</span>
+        <div class="code-block" id="dl">Generating link...</div>
+      </div>
+
+      <div class="footer">
+        &copy; 2026 OmniSight Security System. All rights reserved.
+      </div>
+    </div>
   </div>
 
   <script>
+    // Logic xử lý
     const qs = new URLSearchParams(location.search);
-
-    // path ví dụ: verify-email | reset-password
     const path = qs.get("path") || "verify-email";
     const token = qs.get("token") || "";
+    const email = qs.get("email") || "";
 
-    // Deep link sẽ mở app
-    const deepLink = `omnisight://${path}?token=${encodeURIComponent(token)}`;
+    // Tạo Deep Link chuẩn
+    let deepLink = `omnisight://${path}?token=${encodeURIComponent(token)}`;
+    if (email) {
+        deepLink += `&email=${encodeURIComponent(email)}`;
+    }
 
-    document.getElementById("openBtn").href = deepLink;
-    document.getElementById("dl").textContent = deepLink;
+    // Gán dữ liệu vào giao diện
+    const btn = document.getElementById("openBtn");
+    const codeBlock = document.getElementById("dl");
+    
+    btn.href = deepLink;
+    codeBlock.textContent = deepLink;
 
-    // auto try
-    setTimeout(() => { location.href = deepLink; }, 200);
+    // Tự động chuyển hướng sau 500ms (để người dùng kịp thấy giao diện đẹp)
+    setTimeout(() => {
+      window.location.href = deepLink;
+      
+      // Sau 3 giây nếu vẫn ở trang này thì hiện nút bấm thủ công
+      setTimeout(() => {
+        document.getElementById("loadingState").style.display = "none";
+        document.getElementById("manualState").style.display = "block";
+      }, 2500);
+    }, 500);
   </script>
+
 </body>
 </html>
